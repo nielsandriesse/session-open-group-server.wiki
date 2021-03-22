@@ -1,1 +1,1 @@
-Welcome to the Session Open Group Server wiki.
+Welcome to the Session Open Group Server wiki!

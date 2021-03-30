@@ -92,14 +92,14 @@ Get a file from the server.
 }
 ```
 
-### GET /group_image
+### GET /rooms/:room_id/image
 
 | Header        | Required | Notes |
 | ------------- | -------- | ----- |
 | Authorization | No       |       |
-| Room          | Yes      |       |
+| Room          | No       |       |
 
-Returns the group's image.
+Returns the preview image for the given group.
 
 **Response:**
 

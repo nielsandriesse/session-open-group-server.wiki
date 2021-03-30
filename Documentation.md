@@ -58,6 +58,14 @@ Expected body:
 }
 ```
 
+Response:
+
+```
+{
+    status_code: u16
+}
+```
+
 ### GET /files/:file_id
 
 | Authorization | Basic |
@@ -121,6 +129,14 @@ Expected body:
 }
 ```
 
+Response:
+
+```
+{
+    status_code: u16
+}
+```
+
 ### DELETE /auth_token
 
 | Authorization | Basic |
@@ -150,7 +166,22 @@ Expected body:
     public_key: Option<String>, // the public key of the sender
     timestamp: i64, // the sent timestamp of the message
     data: String, // the serialized protobuf
-    signature: String, // the base64 encoded message signature
+    signature: String // the base64 encoded message signature
+}
+```
+
+Response:
+
+```
+{
+    status_code: u16
+    message: {
+        server_id: String,
+        public_key: Option<String>
+        timestamp: i64
+        data: String
+        signature: String
+    }
 }
 ```
 
@@ -172,7 +203,7 @@ Response:
             public_key: Option<String>, // the public key of the sender
             timestamp: i64, // the sent timestamp of the message
             data: String, // the serialized protobuf
-            signature: String, // the base64 encoded message signature
+            signature: String // the base64 encoded message signature
         },
         ...
     ]
@@ -222,6 +253,76 @@ Response:
 ```
 {
     status_code: u16,
-    ids: [ 0, 1, 2, ... ] // the server IDs of the deleted messages
+    moderators: [ "public_key_0", "public_key_1", "public_key_2", ... ]
+}
+```
+
+### POST /block_list
+
+| Authorization | Moderator |
+| ------------- | --------- |
+
+Ban the given public key from the server.
+
+Expected body:
+
+```
+{
+    public_key: String
+}
+```
+
+Response:
+
+```
+{
+    status_code: u16
+}
+```
+
+### DELETE /block_list/:public_key
+
+| Authorization | Moderator |
+| ------------- | --------- |
+
+Unban the given public key from the server.
+
+Response:
+
+```
+{
+    status_code: u16
+}
+```
+
+### GET /block_list
+
+| Authorization | Basic |
+| ------------- | ----- |
+
+Get the full list of banned public_keys.
+
+Response:
+
+```
+{
+    status_code: u16,
+    moderators: [ "public_key_0", "public_key_1", "public_key_2", ... ]
+}
+```
+
+### GET /member_count
+
+| Authorization | Basic |
+| ------------- | ----- |
+
+Get the member count for the given room.
+
+Response:
+
+```
+{
+    status_code: u16,
+    member_count: usize
 }
 ```

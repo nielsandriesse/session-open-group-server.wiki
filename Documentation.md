@@ -27,6 +27,8 @@ Response:
 
 Returns a list of all rooms on the server.
 
+Response:
+
 ```
 {
     status_code: u16,
@@ -88,7 +90,7 @@ Response:
 }
 ```
 
-### GET /auth_token_challenge
+### GET /auth_token_challenge?public_key=string
 
 | Authorization | None |
 | ------------- | ---- |
@@ -126,6 +128,14 @@ Expected body:
 
 Delete the auth token in the `Authorization` header.
 
+Response:
+
+```
+{
+    status_code: u16
+}
+```
+
 ### POST /messages
 
 | Authorization | Basic |
@@ -137,10 +147,10 @@ Expected body:
 
 ```
 {
-    pub public_key: Option<String>, // the public key of the sender
-    pub timestamp: i64, // the sent timestamp of the message
-    pub data: String, // the serialized protobuf
-    pub signature: String, // the base64 encoded message signature
+    public_key: Option<String>, // the public key of the sender
+    timestamp: i64, // the sent timestamp of the message
+    data: String, // the serialized protobuf
+    signature: String, // the base64 encoded message signature
 }
 ```
 
@@ -151,12 +161,38 @@ Expected body:
 
 Get messages from the server. If `from_server_id` is set only messages stored after that server ID are returned (limited to a maximum of 256 messages). Otherwise, if `limit` is set, the last `limit` messages stored on the server are returned (limited to a maximum of 256 messages).
 
+Response:
+
+```
+{
+    status_code: u16,
+    messages: [
+        {
+            server_id: String,
+            public_key: Option<String>, // the public key of the sender
+            timestamp: i64, // the sent timestamp of the message
+            data: String, // the serialized protobuf
+            signature: String, // the base64 encoded message signature
+        },
+        ...
+    ]
+}
+```
+
 ### DELETE /messages/:message_id
 
 | Authorization | Basic OR Moderator |
 | ------------- | ------------------ |
 
 Delete the message with the given ID from the server. The requesting user must either be the sender of the message or have moderation permission.
+
+Response:
+
+```
+{
+    status_code: u16
+}
+```
 
 ### GET /deleted_messages?from_server_id=i64&limit=u16
 
@@ -165,9 +201,27 @@ Delete the message with the given ID from the server. The requesting user must e
 
 Get deleted messages from the server. If `from_server_id` is set only deletions that happened after that server ID are returned (limited to a maximum of 256 deletions). Otherwise, if `limit` is set, the last `limit` deletions stored on the server are returned (limited to a maximum of 256 deletions).
 
+Response:
+
+```
+{
+    status_code: u16,
+    ids: [ 0, 1, 2, ... ] // the server IDs of the deleted messages
+}
+```
+
 ### GET /moderators
 
 | Authorization | Basic |
 | ------------- | ----- |
 
 Get the full list of moderators.
+
+Response:
+
+```
+{
+    status_code: u16,
+    ids: [ 0, 1, 2, ... ] // the server IDs of the deleted messages
+}
+```

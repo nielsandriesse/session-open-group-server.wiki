@@ -1,3 +1,5 @@
+All endpoints return the status code in the response body because that's the only way to propagate the status code back to the client when using onion requests.
+
 ## Endpoints
 
 ### GET /rooms/:room_id
@@ -45,8 +47,9 @@ Response:
 
 ### POST /files
 
-| Authorization | Basic |
-| ------------- | ----- |
+| Authorization | Basic    |
+| Room Header   | Required |
+| ------------- | -------- |
 
 Store a file on the server.
 
@@ -68,8 +71,9 @@ Response:
 
 ### GET /files/:file_id
 
-| Authorization | Basic |
-| ------------- | ----- |
+| Authorization | Basic    |
+| Room Header   | Required |
+| ------------- | -------- |
 
 Get a file from the server.
 
@@ -84,8 +88,9 @@ Response:
 
 ### GET /group_image
 
-| Authorization | None |
-| ------------- | ---- |
+| Authorization | None     |
+| Room Header   | Required |
+| ------------- | -------- |
 
 Returns the group's image.
 
@@ -100,8 +105,9 @@ Response:
 
 ### GET /auth_token_challenge?public_key=string
 
-| Authorization | None |
-| ------------- | ---- |
+| Authorization | None     |
+| Room Header   | Required |
+| ------------- | -------- |
 
 Get an auth token challenge. The requesting user generates a symmetric key from the ephemeral public key returned by the server and their private key, which can be used to decrypt the ciphertext and get the auth token.
 
@@ -116,8 +122,9 @@ Response:
 
 ### POST /claim_auth_token
 
-| Authorization | Basic |
-| ------------- | ----- |
+| Authorization | Basic    |
+| Room Header   | Required |
+| ------------- | -------- |
 
 Claim the auth token in the `Authorization` header.
 
@@ -139,8 +146,9 @@ Response:
 
 ### DELETE /auth_token
 
-| Authorization | Basic |
-| ------------- | ----- |
+| Authorization | Basic    |
+| Room Header   | Required |
+| ------------- | -------- |
 
 Delete the auth token in the `Authorization` header.
 
@@ -154,8 +162,9 @@ Response:
 
 ### POST /messages
 
-| Authorization | Basic |
-| ------------- | ----- |
+| Authorization | Basic    |
+| Room Header   | Required |
+| ------------- | -------- |
 
 Store the given message on the server.
 
@@ -187,8 +196,9 @@ Response:
 
 ### GET /messages?from_server_id=i64&limit=u16
 
-| Authorization | Basic |
-| ------------- | ----- |
+| Authorization | Basic    |
+| Room Header   | Required |
+| ------------- | -------- |
 
 Get messages from the server. If `from_server_id` is set only messages stored after that server ID are returned (limited to a maximum of 256 messages). Otherwise, if `limit` is set, the last `limit` messages stored on the server are returned (limited to a maximum of 256 messages).
 
@@ -213,6 +223,7 @@ Response:
 ### DELETE /messages/:message_id
 
 | Authorization | Basic OR Moderator |
+| Room Header   | Required           |
 | ------------- | ------------------ |
 
 Delete the message with the given ID from the server. The requesting user must either be the sender of the message or have moderation permission.
@@ -227,8 +238,9 @@ Response:
 
 ### GET /deleted_messages?from_server_id=i64&limit=u16
 
-| Authorization | Basic |
-| ------------- | ----- |
+| Authorization | Basic    |
+| Room Header   | Required |
+| ------------- | -------- |
 
 Get deleted messages from the server. If `from_server_id` is set only deletions that happened after that server ID are returned (limited to a maximum of 256 deletions). Otherwise, if `limit` is set, the last `limit` deletions stored on the server are returned (limited to a maximum of 256 deletions).
 
@@ -243,8 +255,9 @@ Response:
 
 ### GET /moderators
 
-| Authorization | Basic |
-| ------------- | ----- |
+| Authorization | Basic    |
+| Room Header   | Required |
+| ------------- | -------- |
 
 Get the full list of moderators.
 
@@ -260,6 +273,7 @@ Response:
 ### POST /block_list
 
 | Authorization | Moderator |
+| Room Header   | Required  |
 | ------------- | --------- |
 
 Ban the given public key from the server.
@@ -283,6 +297,7 @@ Response:
 ### DELETE /block_list/:public_key
 
 | Authorization | Moderator |
+| Room Header   | Required  |
 | ------------- | --------- |
 
 Unban the given public key from the server.
@@ -297,8 +312,9 @@ Response:
 
 ### GET /block_list
 
-| Authorization | Basic |
-| ------------- | ----- |
+| Authorization | Basic    |
+| Room Header   | Required |
+| ------------- | -------- |
 
 Get the full list of banned public_keys.
 
@@ -313,8 +329,9 @@ Response:
 
 ### GET /member_count
 
-| Authorization | Basic |
-| ------------- | ----- |
+| Authorization | Basic    |
+| Room Header   | Required |
+| ------------- | -------- |
 
 Get the member count for the given room.
 

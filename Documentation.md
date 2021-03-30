@@ -11,7 +11,7 @@ All endpoints return the status code in the response body because that's the onl
 
 Returns information about the room with the given ID.
 
-Response:
+**Response:**
 
 ```
 {
@@ -33,7 +33,7 @@ Response:
 
 Returns a list of all rooms on the server.
 
-Response:
+**Response:**
 
 ```
 {
@@ -58,7 +58,7 @@ Response:
 
 Store a file on the server.
 
-Expected body:
+**Expected body:**
 
 ```
 {
@@ -66,7 +66,7 @@ Expected body:
 }
 ```
 
-Response:
+**Response:**
 
 ```
 {
@@ -83,7 +83,7 @@ Response:
 
 Get a file from the server.
 
-Response:
+**Response:**
 
 ```
 {
@@ -101,7 +101,7 @@ Response:
 
 Returns the group's image.
 
-Response:
+**Response:**
 
 ```
 {
@@ -119,7 +119,7 @@ Response:
 
 Get an auth token challenge. The requesting user generates a symmetric key from the ephemeral public key returned by the server and their private key, which can be used to decrypt the ciphertext and get the auth token.
 
-Response:
+**Response:**
 
 ```
 {
@@ -140,7 +140,7 @@ Response:
 
 Claim the auth token in the `Authorization` header.
 
-Expected body:
+**Expected body:**
 
 ```
 {
@@ -148,7 +148,7 @@ Expected body:
 }
 ```
 
-Response:
+**Response:**
 
 ```
 {
@@ -165,7 +165,7 @@ Response:
 
 Delete the auth token in the `Authorization` header.
 
-Response:
+**Response:**
 
 ```
 {
@@ -182,7 +182,7 @@ Response:
 
 Store the given message on the server.
 
-Expected body:
+**Expected body:**
 
 ```
 {
@@ -193,7 +193,7 @@ Expected body:
 }
 ```
 
-Response:
+**Response:**
 
 ```
 {
@@ -217,7 +217,7 @@ Response:
 
 Get messages from the server. If `from_server_id` is set only messages stored after that server ID are returned (limited to a maximum of 256 messages). Otherwise, if `limit` is set, the last `limit` messages stored on the server are returned (limited to a maximum of 256 messages).
 
-Response:
+**Response:**
 
 ```
 {
@@ -244,7 +244,7 @@ Response:
 
 Delete the message with the given ID from the server. The requesting user must either be the sender of the message or have moderation permission.
 
-Response:
+**Response:**
 
 ```
 {
@@ -261,7 +261,7 @@ Response:
 
 Get deleted messages from the server. If `from_server_id` is set only deletions that happened after that server ID are returned (limited to a maximum of 256 deletions). Otherwise, if `limit` is set, the last `limit` deletions stored on the server are returned (limited to a maximum of 256 deletions).
 
-Response:
+**Response:**
 
 ```
 {
@@ -279,7 +279,7 @@ Response:
 
 Get the full list of moderators.
 
-Response:
+**Response:**
 
 ```
 {
@@ -297,7 +297,7 @@ Response:
 
 Ban the given public key from the server.
 
-Expected body:
+**Expected body:**
 
 ```
 {
@@ -305,7 +305,7 @@ Expected body:
 }
 ```
 
-Response:
+**Response:**
 
 ```
 {
@@ -322,7 +322,7 @@ Response:
 
 Unban the given public key from the server.
 
-Response:
+**Response:**
 
 ```
 {
@@ -339,7 +339,7 @@ Response:
 
 Get the full list of banned public_keys.
 
-Response:
+**Response:**
 
 ```
 {
@@ -357,7 +357,7 @@ Response:
 
 Get the member count for the given room.
 
-Response:
+**Response:**
 
 ```
 {

@@ -1,1 +1,0 @@
-Welcome to the Session Open Group Server wiki!

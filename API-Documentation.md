@@ -18,8 +18,7 @@ Returns information about the room with the given ID.
     status_code: u16,
     room: {
         id: String,
-        name: String,
-        image_id: Option<String>
+        name: String
     }
 }
 ```
@@ -41,8 +40,7 @@ Returns a list of all rooms on the server.
     rooms: [
         {
             id: String,
-            name: String,
-            image_id: Option<String>
+            name: String
         },
         ...
     ]

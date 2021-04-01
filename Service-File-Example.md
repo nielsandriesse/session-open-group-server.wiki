@@ -8,6 +8,7 @@ StartLimitInterval=0
 [Service]
 Type=simple
 ExecStart=/root/session-open-group-server/target/release/session-open-group-server
+WorkingDirectory=/root/session-open-group-server
 Restart=on-failure
 RestartSec=4
 

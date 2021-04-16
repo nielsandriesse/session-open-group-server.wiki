@@ -171,6 +171,60 @@ Delete the auth token in the `Authorization` header.
 }
 ```
 
+### POST /compact_poll
+| Header        | Required | Notes |
+| ------------- | -------- | ----- |
+| Authorization | No       |       |
+| Room          | No       |       |
+
+Poll for new messages, new deletions and the current moderator list for multiple rooms all in one request.
+
+**Expected body:**
+
+```
+[
+    {
+        room_id: String,
+        auth_token: String,
+        from_deletion_server_id: i64,
+        from_message_server_id: i64
+    },
+    {
+        ...
+    }
+]
+```
+
+**Response:**
+
+```
+{
+    status_code: u16
+    results: [
+        {
+            room_id: String,
+            deletions: [ 0, 1, 2, ... ]
+            messages: [
+                {
+                    server_id: i64,
+                    public_key: String,
+                    timestamp: i64,
+                    data: String,
+                    signature: String
+                },
+                {
+                    ...
+                }
+            ]
+            moderators: [ "public_key_0", "public_key_1", "public_key_2", ... ]
+        },
+        {
+            ...
+        }
+    ]
+}
+```
+
 ### POST /messages
 
 | Header        | Required | Notes |

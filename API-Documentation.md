@@ -182,17 +182,19 @@ Poll for new messages, new deletions and the current moderator list for multiple
 **Expected body:**
 
 ```
-[
-    requests: {
-        room_id: String,
-        auth_token: String,
-        from_deletion_server_id: Option<i64>,
-        from_message_server_id: Option<i64>
-    },
-    {
-        ...
-    }
-]
+{
+    requests: [
+        {
+            room_id: String,
+            auth_token: String,
+            from_deletion_server_id: Option<i64>,
+            from_message_server_id: Option<i64>
+        },
+        {
+            ...
+        }
+    ]
+}
 ```
 
 **Response:**

@@ -186,6 +186,7 @@ Poll for new messages, new deletions and the current moderator list for multiple
     requests: [
         {
             room_id: String,
+            status_code: u16,
             auth_token: String,
             from_deletion_server_id: Option<i64>,
             from_message_server_id: Option<i64>

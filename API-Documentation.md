@@ -172,10 +172,10 @@ Delete the auth token in the `Authorization` header.
 ```
 
 ### POST /compact_poll
-| Header        | Required | Notes |
-| ------------- | -------- | ----- |
-| Authorization | No       |       |
-| Room          | No       |       |
+| Header        | Required | Notes                                                                |
+| ------------- | -------- | -------------------------------------------------------------------- |
+| Authorization | No       | Authorization is handled on a room-by-room basis in the request body |
+| Room          | No       |                                                                      |
 
 Poll for new messages, new deletions and the current moderator list for multiple rooms all in one request.
 
@@ -186,7 +186,6 @@ Poll for new messages, new deletions and the current moderator list for multiple
     requests: [
         {
             room_id: String,
-            status_code: u16,
             auth_token: String,
             from_deletion_server_id: Option<i64>,
             from_message_server_id: Option<i64>
@@ -206,6 +205,7 @@ Poll for new messages, new deletions and the current moderator list for multiple
     results: [
         {
             room_id: String,
+            status_code: u16,
             deletions: [ 0, 1, 2, ... ]
             messages: [
                 {

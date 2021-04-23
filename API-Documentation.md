@@ -77,7 +77,7 @@ Store a file on the server.
 | Header        | Required | Notes     |
 | ------------- | -------- | --------- |
 | Authorization | Yes      | Moderator |
-| Room          | Yes      |           |
+| Room          | No       |           |
 
 Set the image for a room.
 
@@ -93,7 +93,8 @@ Set the image for a room.
 
 ```
 {
-    status_code: u16
+    status_code: u16,
+    room_id: String
 }
 ```
 

@@ -72,6 +72,31 @@ Store a file on the server.
 }
 ```
 
+### POST /rooms/:room_id/image
+
+| Header        | Required | Notes     |
+| ------------- | -------- | --------- |
+| Authorization | Yes      | Moderator |
+| Room          | Yes      |           |
+
+Set the image for a room.
+
+**Expected body:**
+
+```
+{
+    file: String // base64 encoded data
+}
+```
+
+**Response:**
+
+```
+{
+    status_code: u16
+}
+```
+
 ### GET /files/:file_id
 
 | Header        | Required | Notes |
